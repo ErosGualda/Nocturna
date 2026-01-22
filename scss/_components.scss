@@ -1,0 +1,67 @@
+.hero {
+  background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.9)),
+              url("../img/hero.jpg") center/cover no-repeat;
+  min-height: 60vh;
+  @include flex-center;
+  flex-direction: column;
+}
+
+.product-card {
+  @include transition;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+
+  img {
+    @include transition;
+  }
+
+  figcaption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: .5rem;
+    background: rgba(0,0,0,.7);
+    text-align: center;
+    font-size: .9rem;
+    opacity: 0;
+    @include transition;
+  }
+
+  &:hover img {
+    transform: scale(1.1);
+  }
+
+  &:hover figcaption {
+    opacity: 1;
+  }
+}
+
+.value-box {
+  border: 1px solid $color-accent;
+  @include transition;
+
+  &:hover {
+    background-color: #111;
+  }
+}
+
+.contact-form input,
+.contact-form textarea {
+  background-color: #1a1a1a;
+  border: 1px solid $color-accent;
+  color: $color-text;
+}

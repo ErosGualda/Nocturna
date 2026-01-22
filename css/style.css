@@ -1,0 +1,127 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background-color:#121212;color:#f1f1f1;font-family:Segoe UI,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+.hero{
+background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.9)),url("../img/hero.jpg") center/cover no-repeat;
+min-height:60vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column
+}
+
+.product-card{
+transition:all .3s ease;
+cursor:pointer
+}
+.product-card:hover{transform:translateY(-6px)}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:1rem
+}
+
+.gallery-item{position:relative;overflow:hidden}
+.gallery-item img{transition:all .3s ease}
+.gallery-item figcaption{
+position:absolute;
+bottom:0;
+width:100%;
+padding:.5rem;
+background:rgba(0,0,0,.7);
+text-align:center;
+font-size:.9rem;
+opacity:0;
+transition:all .3s ease
+}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-item:hover figcaption{opacity:1}
+
+.value-box{
+border:1px solid #6c757d;
+transition:all .3s ease
+}
+.value-box:hover{background-color:#111}
+
+.contact-form input,
+.contact-form textarea{
+background-color:#1a1a1a;
+border:1px solid #6c757d;
+color:#f1f1f1
+}
+/* ===== PRODUCTOS ===== */
+.product-card {
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+}
+
+/* Imágenes parejas */
+.product-img {
+  height: 260px;
+  object-fit: cover;
+}
+
+/* Evita saltos de altura */
+.card-body {
+  flex: 1;
+}
+
+/* ===== GALERIA ===== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Hover imagen */
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* Caption */
+.gallery-item figcaption {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  text-align: center;
+  padding: 1rem;
+}
+
+.gallery-item:hover figcaption {
+  opacity: 1;
+}
+
+/* Responsive ajustes */
+@media (max-width: 576px) {
+  .gallery-item img {
+    height: 220px;
+  }
+}
